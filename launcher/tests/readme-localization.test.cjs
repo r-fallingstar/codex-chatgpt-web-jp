@@ -4,8 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
-const documents = ["README.md", "README.en.md", "README.zh-CN.md"].map(read);
+const read = (name) => fs.readFileSync(path.join(root, name), "utf8").replace(/\r\n/g, "\n");
+const documents = ["README.md", "README.en.md", "README.zh-CN.md", "README.ko.md"].map(read);
 const english = read("README.en.md");
 
 function commandFences(source) {
@@ -38,12 +38,12 @@ test("fork README translations keep identical commands and link targets", () => 
 
 test("README source instructions use the fork while installers use upstream releases", () => {
   for (const source of documents) {
-    assert.match(source, /git clone https:\/\/github\.com\/MatsuiRyusei\/codex-chatgpt-web-jp\.git/);
+    assert.match(source, /git clone https:\/\/github\.com\/r-fallingstar\/codex-chatgpt-web-jp\.git/);
     assert.match(source, /\ncd codex-chatgpt-web-jp && \\\n/);
     assert.doesNotMatch(source, /git clone https:\/\/github\.com\/miuuyy\/codex-chatgpt-web\.git/);
     assert.match(source, /https:\/\/github\.com\/miuuyy\/codex-chatgpt-web\/releases\/latest\/download\/install-launcher\.sh/);
     assert.match(source, /https:\/\/github\.com\/miuuyy\/codex-chatgpt-web\/releases\/latest\/download\/install-launcher\.ps1/);
-    assert.match(source, /https:\/\/github\.com\/MatsuiRyusei\/codex-chatgpt-web-jp\/actions\/workflows\/ci\.yml/);
+    assert.match(source, /https:\/\/github\.com\/r-fallingstar\/codex-chatgpt-web-jp\/actions\/workflows\/ci\.yml/);
   }
 });
 

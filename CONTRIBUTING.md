@@ -16,8 +16,10 @@ structured issue form. Reproduce once on the latest release and attach the priva
 
 Large feature branches, broad refactors, rewrites, new providers, and changes to core behavior or
 architecture are generally not accepted. In rare cases they may be considered, but discuss the
-proposal in an issue before implementation. Prior discussion does not guarantee acceptance, and a
-large unsolicited pull request may be closed even when substantial work went into it.
+proposal in [Ideas](https://github.com/miuuyy/codex-chatgpt-web/discussions/categories/ideas) before
+implementation. Feature requests belong there; issues track bugs. Prior discussion does not
+guarantee acceptance, and a large unsolicited pull request may be closed even when substantial
+work went into it.
 
 ## Scope and invariants
 
@@ -38,8 +40,8 @@ large unsolicited pull request may be closed even when substantial work went int
 1. Run `bun install --frozen-lockfile` in the repository root and in `launcher/`.
 2. Run `bun run verify`.
 3. Add a focused regression test for behavior changes.
-4. For browser UI changes, include the observed DOM evidence and a reproducible fixture. Do not
-   broaden selectors speculatively.
+4. For DOM handling or error/state detection, include a screenshot of the real affected UI state and the matching sanitized DOM or diagnostic excerpt, showing exactly what the change detects.
+   Add a reproducible fixture; a synthetic test does not replace evidence from the real case. Do not broaden selectors speculatively.
 5. Keep Terms and trademark claims factual. Do not market the project as a quota or rate-limit
    bypass.
 6. Manually test the affected behavior. DEV mode is sufficient only when the change does not affect
